@@ -50,8 +50,8 @@ app.get("/token", function(req,res) {
 });
 
 var createHash = function(secret) {
-	var cipher = crypto.createCipher('blowfish', secret);
-	return(cipher.final('hex'));
+	// crypto.createCipher was removed from Node.js; derive the socket id with SHA-256 instead
+	return crypto.createHash('sha256').update(secret).digest('hex').slice(0, 16);
 };
 
 // Actually listen
